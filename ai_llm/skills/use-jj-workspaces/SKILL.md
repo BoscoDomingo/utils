@@ -6,63 +6,80 @@ compatibility: Requires jj and filesystem inspection tools. Check installed help
 
 # Use jj Workspaces
 
-Workspaces isolate files, not history: commits, bookmarks, and operations are
-shared. Read applicable repository instructions and jj-help guidance first.
-Use `jj workspace`; do not rely on local aliases such as `jj w`.
+Workspaces isolate files, not history: all workspaces share commits, bookmarks,
+and the operation log. Read the repository's instructions and the jj-help skill
+first. Use `jj workspace`; do not rely on local aliases such as `jj w`.
 
 ## Safety
 
-- Obtain express approval before every jj mutation. Explain the base,
-  destination, and exact commands. Proposal-only requests permit no writes.
-  Never auto-remove or forget workspaces.
-- Protect the source workspace: no `jj new`, edit, reset, restore, fetch,
-  rebase, abandon, or bookmark movement as setup or cleanup. The only allowed
-  source change is an approved commit of current work (step 2).
+- Get express approval before every jj command that changes state. Show the
+  base, destination, and exact commands. If the user only asked for a plan,
+  change nothing.
+- Never remove or forget workspaces on your own.
+- Don't modify the source workspace or shared history as setup or cleanup: no
+  `jj new`, `edit`, `reset`, `restore`, `fetch`, `rebase`, `abandon`, or
+  bookmark moves. The one exception is an approved commit of current work
+  (step 2).
 - Both `jj commit` and `jj workspace add` snapshot the source working copy and
-  can auto-recover a stale one. Always pass
-  `--config snapshot.auto-update-stale=false` to them. If the source is stale,
-  stop and ask; recovery needs its own approval.
+  can automatically recover it if stale. Pass
+  `--config snapshot.auto-update-stale=false` to both. If the source is stale,
+  stop and ask; recovery needs separate approval.
 
 ## Workflow
 
-1. Inspect read-only with `jj --at-op=@ workspace root` and
-   `jj --at-op=@ workspace list`; use filesystem inspection for sibling paths.
-   Stop for ambiguous operation heads, Git-only worktrees, or conflicting policy.
-2. Use the requested base; if unspecified, ask whether to include current work
-   or use a named revision. Never base on the source's live `@`: it is rewritten
-   as the source keeps changing, leaving the new workspace stale. To include
-   current work, ask approval to commit it
-   (`jj commit --config snapshot.auto-update-stale=false -m "<message>"`) and use
-   the resulting `@-`. Pin exactly one full commit ID as BASE with
+1. **Inspect without changing anything:** run `jj --at-op=@ workspace root` and
+   `jj --at-op=@ workspace list`, and check sibling paths on disk. Stop and ask
+   if the operation log has concurrent heads, the checkout is a Git worktree
+   with no jj workspace, or repository, harness, or user rules conflict with
+   this workflow.
+2. **Pick the base.** Use the base the user named. Otherwise, ask whether to
+   include current work or start from a named revision. Never use the source's
+   live `@` as BASE: jj rewrites it whenever the source changes, which rebases
+   the new workspace and leaves it stale. To include current work, ask approval
+   to commit it (`jj commit --config snapshot.auto-update-stale=false -m "<message>"`)
+   and use the resulting `@-`. Record exactly one full commit ID as BASE, and
+   stop if the revision matches more than one:
    `jj --at-op=@ log --no-graph -r '<revision>' -T 'commit_id ++ "\n"'`.
-3. Default to fresh, even if an existing workspace looks reusable. Choose the
-   lowest positive N with both name `copy-N` unused and sibling destination
-   `<source-name>-copy-N` absent. Derive a quoted absolute path from the source
-   root, not the shell directory. If workspaces are very outdated or more than a
-   handful, recommend trimming; use judgement or ask if the count is acceptable.
-   No hard count/age limit and no automatic cleanup.
-4. Ask approval for BASE, name, path, and this command, run from the source
-   workspace. Recheck name/path availability first; if occupied, reselect and
-   confirm the changed proposal. Do not overwrite paths.
+3. **Choose a fresh name and path,** even if an existing workspace looks
+   reusable. Use the lowest N ≥ 1 where no workspace is named `copy-N` and
+   nothing exists at the sibling path `<source-name>-copy-N`. Build an
+   absolute, quoted path from the source root, not the current directory.
+4. **Mention cleanup when it's warranted.** If existing workspaces are very
+   outdated or there are more than a handful, recommend trimming them; if
+   unsure, ask whether the user is fine with that many. Use judgement; there
+   is no fixed limit.
+5. **Create it.** Ask approval for BASE, name, path, and this command, run from
+   the source workspace:
 
    ```sh
    jj workspace add --config snapshot.auto-update-stale=false --name "copy-N" -r "<BASE>" "<absolute-sibling-path>"
    ```
 
-   Explicit `-r` avoids the default of sharing the source `@`'s parents. Respect
-   colocation and sparse defaults.
-5. Verify the destination root and that its `@`'s parent equals BASE before
-   editing; run tools there. Report name/path and BASE. Leave files and
-   registration intact at task end or on partial failure; report recovery needs
-   instead of repairing them.
+   Just before running it, check the name and path are still free. If not,
+   pick the next N that passes step 3 and confirm again; never overwrite.
+   The explicit `-r` pins the workspace to BASE; without it, jj uses the
+   source `@`'s parents at run time, which may not be BASE. Pass no colocation
+   or sparse-pattern flags unless the user approved a change, so configuration
+   and inheritance apply.
+6. **Verify and report.** Confirm the new workspace's root and that its `@`'s
+   parent is BASE, then run tools there. Report the name, path, and BASE.
+   Leave files and workspace registration in place at the end and after any
+   failure; explain how to recover instead of fixing it yourself.
 
-## Reuse Only By Request
+## Reuse Only on Request
 
-Ask whether anyone or any background job is using the candidate; never reuse
-the source. Verify its root, filesystem work (including untracked and ignored
-files), sparse patterns, and colocation. Read-only recorded `@` alone cannot
-prove cleanliness; any snapshot requires approval, with
-`--config snapshot.auto-update-stale=false`. Require an empty, undescribed,
-conflict-free `@` directly above BASE, with no bookmarks, descendants, or other
-workspace sharing it. If stale, active, differently based, or uncertain, stop
-and ask; do not repair, reposition, or silently substitute.
+Reuse an existing workspace only when the user asks, and never reuse the source.
+Before reusing, confirm all of the following. If anything fails or is unclear,
+stop and ask; don't repair or move it, and don't silently switch to another or
+a fresh workspace.
+
+- Nobody, including background jobs, is using it. Ask the user; if they say
+  yes or aren't sure, stop.
+- Its root, repository, sparse patterns, and colocation match the task.
+- You've checked for work outside jj's record: unsnapshotted edits and
+  untracked or ignored files. The recorded `@` alone can't prove it's clean.
+  Any snapshot needs approval; run it with
+  `--config snapshot.auto-update-stale=false`.
+- Its `@` is empty, has no description or conflicts, sits directly on BASE, and
+  has no bookmarks, descendants, or other workspace pointing at it.
+- It is not stale.
