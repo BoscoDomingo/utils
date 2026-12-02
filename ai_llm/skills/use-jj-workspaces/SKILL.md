@@ -14,9 +14,10 @@ first. Use `jj workspace`; do not rely on local aliases such as `jj w`.
 
 ## Safety
 
-- Get express approval before every jj command that changes state. Show the
-  base, destination, and exact commands. If the user only asked for a plan,
-  change nothing.
+- Follow the active approval policy for jj writes. A session grant covers
+  command execution, not the choice of base, destination, what to commit or
+  which workspace to remove. Confirm those decisions with the user and show
+  the exact commands. If the user only asked for a plan, change nothing.
 - Never remove or forget workspaces on your own.
 - Don't modify the source workspace or shared history as setup or cleanup: no
   `jj new`, `edit`, `reset`, `restore`, `fetch`, `rebase`, `abandon`, or

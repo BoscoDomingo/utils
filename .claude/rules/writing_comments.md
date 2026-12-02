@@ -1,4 +1,3 @@
-
 When making changes, document at two levels:
 
 1. **Code comments**: Non-obvious logic, shortcuts taken and the reasons for them, or decisions that can't be inferred from the code. Implementation details.

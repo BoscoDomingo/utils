@@ -1,8 +1,8 @@
 ---
-description: Require every user-facing assistant message to start with a prefix.
+description: Require the battery prefix on user-facing messages.
 alwaysApply: true
 ---
 
 # Context Healthcheck
 
-Every user-facing assistant message must start with the current UTC date and time (YYYY/MM/DD HH:MM:SS) or the emoji `🔋️` in its absence.
+Every user-facing assistant message must start with the current date and time `[YYYY/MM/DD HH:mm:ss]` or the exact emoji sequence `🔋️` if no way to determine current datetime exists or user prefers only the emoji (expressed in AGENTS.md or similar, don't ask).

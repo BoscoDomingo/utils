@@ -1,4 +1,3 @@
-
 When creating a new branch, always prefix the path with the issue id if available. The path should be in the format of `type/id/name_of_branch` or at least `type/id`.
 
 Example: `feat/EX-12/new_feature` or `perf/EX-12`
