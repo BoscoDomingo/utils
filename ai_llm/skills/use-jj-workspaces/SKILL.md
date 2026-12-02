@@ -59,7 +59,8 @@ first. Use `jj workspace`; do not rely on local aliases such as `jj w`.
    pick the next N that passes step 3 and confirm again; never overwrite.
    The explicit `-r` pins the workspace to BASE; without it, jj uses the
    source `@`'s parents at run time, which may not be BASE. Pass no colocation
-   or sparse-pattern flags, so configuration and inheritance apply.
+   or sparse-pattern flags unless the user approved a change, so configuration
+   and inheritance apply.
 6. **Verify and report.** Confirm the new workspace's root and that its `@`'s
    parent is BASE, then run tools there. Report the name, path, and BASE.
    Leave files and workspace registration in place at the end and after any
@@ -72,7 +73,8 @@ Before reusing, confirm all of the following. If anything fails or is unclear,
 stop and ask; don't repair or move it, and don't silently switch to another or
 a fresh workspace.
 
-- Ask the user whether anyone, including background jobs, is using it.
+- Nobody, including background jobs, is using it. Ask the user; if they say
+  yes or aren't sure, stop.
 - Its root, repository, sparse patterns, and colocation match the task.
 - You've checked for work outside jj's record: unsnapshotted edits and
   untracked or ignored files. The recorded `@` alone can't prove it's clean.
