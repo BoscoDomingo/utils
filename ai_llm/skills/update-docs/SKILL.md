@@ -38,7 +38,7 @@ Also check for plan file(s). If a plan exists, read it for intended scope. If no
 
 ### 2. Launch Sub-Agent
 
-Spawn a `generalPurpose` sub-agent with this prompt (fill in the `{placeholders}`):
+Spawn a sub-agent with this prompt (fill in the `{placeholders}`):
 
 ````markdown
 ## Task: Update documentation for recent changes

@@ -4,6 +4,7 @@ description: >
   Force agent to use ASD-STE100 style for rewriting or producing clear user-facing
   output. Never apply it to internal reasoning, tool calls, code, or quoted
   content.
+disable-model-invocation: true
 ---
 
 # ASD-STE100 Simplified Technical English
@@ -41,8 +42,8 @@ keep the longer wording and explain the trade-off.
 
 When the user asks you to rewrite supplied text, use this format:
 
-| Rule violated | Original | Simplified |
-|---|---|---|
+| Rule violated         | Original                         | Simplified                  |
+|-----------------------|----------------------------------|-----------------------------|
 | Present perfect tense | "We have received your request." | "We received your request." |
 
 Follow the table with one line about any wording that you did not simplify.

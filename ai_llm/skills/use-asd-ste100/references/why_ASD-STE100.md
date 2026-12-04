@@ -25,7 +25,3 @@ to be clear for readers who might not be native English speakers.
 ASD-STE100 helps readers who cannot ask the author a follow-up question. A user
 may need to parse a tool description or inter-agent message without a human
 author available to clarify it.
-
-This Skill applies the principles to rewrite text or produce responses in ASD-STE100 style.
-It does not transform live tool calls, hidden analysis, or internal agent
-traffic.

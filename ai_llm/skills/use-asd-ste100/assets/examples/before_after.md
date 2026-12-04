@@ -5,12 +5,12 @@
 These examples illustrate ASD-STE100 principles. They paraphrase public
 secondary sources. They are not quotations from the official standard.
 
-| Rule | Before | After | Why |
-|---|---|---|---|
-| One meaning per word | "Verify the system." / "Check the connections." / "Confirm receipt." | "Make sure the system is correct." / "Make sure the connections are correct." / "Make sure you received the item." | Three near-synonyms can make the reader guess whether the actions are the same. One phrase keeps each action distinct. |
-| One part of speech per word | "Oil the valve." | "Apply oil to the valve." | If `oil` is approved only as a noun, using it as a verb breaks the one-word, one-role rule. |
-| Precise verb meaning | "Follow the safety instructions." | "Obey the safety instructions." | "Follow" can mean "come after" or "obey". STE selects the unambiguous term. |
-| Simple tense only | "We have received the technical reports from HQ." | "We received the technical reports from HQ." | Present perfect can add an unnecessary second interpretation. |
+| Rule                        | Before                                                               | After                                                                                                              | Why                                                                                                                    |
+|-----------------------------|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| One meaning per word        | "Verify the system." / "Check the connections." / "Confirm receipt." | "Make sure the system is correct." / "Make sure the connections are correct." / "Make sure you received the item." | Three near-synonyms can make the reader guess whether the actions are the same. One phrase keeps each action distinct. |
+| One part of speech per word | "Oil the valve."                                                     | "Apply oil to the valve."                                                                                          | If `oil` is approved only as a noun, using it as a verb breaks the one-word, one-role rule.                            |
+| Precise verb meaning        | "Follow the safety instructions."                                    | "Obey the safety instructions."                                                                                    | "Follow" can mean "come after" or "obey". STE selects the unambiguous term.                                            |
+| Simple tense only           | "We have received the technical reports from HQ."                    | "We received the technical reports from HQ."                                                                       | Present perfect can add an unnecessary second interpretation.                                                          |
 
 ## Part 2: User-supplied text examples
 
