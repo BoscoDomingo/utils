@@ -2,6 +2,8 @@
 name: use-jj-workspaces
 description: Create a fresh Jujutsu workspace for isolated or parallel work, or reuse one only on explicit request. Use for workspace isolation or the jj equivalent of a Git worktree.
 compatibility: Requires jj and filesystem inspection tools. Check installed help for version-dependent options.
+metadata:
+  author: "@BoscoDomingo"
 ---
 
 # Use jj Workspaces

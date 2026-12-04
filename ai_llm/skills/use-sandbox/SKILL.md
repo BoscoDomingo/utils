@@ -2,6 +2,8 @@
 name: use-sandbox
 description: Use for explicitly requested sandboxed execution, planning its access policy or preflight, or running untrusted scripts, tools, and build steps with restricted host access. Do not use for ordinary development commands, general explanations, unrelated read-only reviews, or application environments named sandbox.
 compatibility: Offline Linux CLI execution requires Bubblewrap, usable unprivileged user namespaces, a trusted minimal runtime, and a timeout supervisor. Windows is documentation-only pending validation.
+metadata:
+  author: "@BoscoDomingo"
 ---
 
 # Run a Restricted CLI Task
