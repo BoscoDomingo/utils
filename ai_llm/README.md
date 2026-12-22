@@ -11,4 +11,4 @@ I recommend linking to `~/.agents` when possible. For Claude Code, use `~/.claud
 
 ## Working on rules
 
-Edit `rules/*.md`, then run `python3 ai_llm/sync-rules.py`. It updates only the rules selected for this repository. Use `--check` to detect drift without writing files.
+Edit `rules/*.md`, then run `python3 ai_llm/sync-rules.py`. It updates only the rules selected for this repository. Commit the generated files alongside the sources. [AI rule sync](../.github/workflows/ai-rules.yml) runs `python3 ai_llm/sync-rules.py --check` on relevant pushes and pull requests.
